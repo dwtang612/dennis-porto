@@ -19,6 +19,42 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "deckwright",
+    title: "Deckwright",
+    role: "Personal project",
+    year: "2026",
+    tagline:
+      "A live Magic: The Gathering collection tracker: card search, daily prices, friends and trades, on FastAPI, PostgreSQL and Next.js, with more than 1,000 automated tests.",
+    summary:
+      "A live site where Magic: The Gathering players keep their collection down to the exact printing, see what it is worth today, and trade with friends. A Python API on Cloud Run and a statically exported Next.js front end share a PostgreSQL database of about 35,000 cards and 101,000 printings, refreshed every day.",
+    stack: [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "TypeScript",
+      "Next.js",
+      "Tailwind CSS",
+      "Docker",
+      "Terraform",
+      "Google Cloud Run",
+      "Supabase",
+      "GitHub Actions",
+      "Playwright",
+    ],
+    highlights: [
+      "Private by construction: the user ID comes only from a sign-in token verified against public keys, never from a request, and the API logs in to the database as a restricted role that cannot read accounts.",
+      "A daily sync that distrusts its input: it writes only the rows that changed, and refuses to delete anything when a download looks cut short or would remove too many cards.",
+      "More than 1,000 automated tests: Python unit and database tests, website unit tests, and Playwright journeys in both Chrome and Safari's engine, run by GitHub Actions on every pull request.",
+      "Trades between friends compare both sides at today's prices, set the agreed cards aside so no copy is promised twice, and update both collections together once each player confirms.",
+      "Google Cloud is defined in Terraform and deployed from GitHub Actions with short-lived tokens, so there are no stored cloud keys to leak.",
+    ],
+    status: "shipped",
+    links: {
+      github: "https://github.com/dwtang612/mtg_deckbuilder",
+      live: "https://mtgdeckwright.com",
+    },
+  },
+  {
     slug: "simulation-test-harness",
     title: "Simulation-Based Test Harness",
     role: "Personal project",
